@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://17652159787qindie.github.io/verselock/sitemap.xml
