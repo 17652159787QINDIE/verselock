@@ -1,0 +1,923 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>VerseLock — The whole Quran, 18 MB, no internet</title>
+<meta name="description" content="An offline Quran reader for Android. 114 surahs, 6,236 verses inside a 17 MB app that does not request internet permission. No ads, no account, no tracking. The text is free forever.">
+<meta name="theme-color" content="#0F2A24">
+<link rel="canonical" href="https://17652159787qindie.github.io/verselock/">
+<link rel="icon" href="assets/favicon-32.png" sizes="32x32">
+<link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:title" content="VerseLock — The whole Quran, 18 MB, no internet">
+<meta property="og:description" content="Offline Quran reader for Android. No ads, no account, no tracking. The text is free forever.">
+<meta property="og:image" content="https://17652159787qindie.github.io/verselock/assets/og-1200x630.jpg">
+<meta property="og:url" content="https://17652159787qindie.github.io/verselock/">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://17652159787qindie.github.io/verselock/assets/og-1200x630.jpg">
+<style>
+:root{
+  --ink:#0F2A24;
+  --ink-2:#143229;
+  --ink-3:#1B4034;
+  --paper:#F7F4EC;
+  --cream:#F5F1E8;
+  --mint:#9FE1CB;
+  --mint-dim:#74B9A2;
+  --muted:#8CA097;
+  --line:rgba(245,241,232,.13);
+  --line-dark:rgba(15,42,36,.12);
+  --r:16px;
+  --maxw:1120px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--ink);
+  color:var(--cream);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+  font-size:17px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+  overflow-x:hidden;
+}
+html[dir="rtl"] body{
+  font-family:"Noto Naskh Arabic","Geeza Pro","Segoe UI",Tahoma,"Arabic Typesetting",serif;
+  line-height:1.9;
+}
+html[lang="ar"] body,html[lang="ur"] body{font-size:17.5px}
+img{max-width:100%;height:auto;display:block}
+a{color:inherit}
+.wrap{max-width:var(--maxw);margin:0 auto;padding:0 24px}
+
+/* ---------- nav ---------- */
+header.nav{
+  position:sticky;top:0;z-index:50;
+  backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+  background:rgba(15,42,36,.82);
+  border-bottom:1px solid var(--line);
+}
+.nav-in{display:flex;align-items:center;gap:14px;height:64px;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.brand{display:flex;align-items:center;gap:10px;font-weight:700;letter-spacing:-.01em;text-decoration:none;font-size:16px}
+.brand img{width:28px;height:28px;border-radius:7px}
+.nav-sp{flex:1}
+.lang{display:flex;gap:2px;align-items:center;background:rgba(245,241,232,.06);border:1px solid var(--line);border-radius:99px;padding:3px}
+.lang-sel{
+  display:none;background:rgba(245,241,232,.07);color:var(--cream);
+  border:1px solid var(--line);border-radius:99px;padding:7px 9px;
+  font:inherit;font-size:12.5px;font-weight:600;
+  appearance:none;-webkit-appearance:none;cursor:pointer;
+  background-image:none;text-align:center
+}
+.lang-sel option{background:#14322A;color:#F5F1E8}
+@media(max-width:840px){.lang{display:none}.lang-sel{display:block}}
+.lang button{
+  font:inherit;font-size:12.5px;font-weight:600;letter-spacing:.02em;
+  background:none;border:0;color:var(--muted);cursor:pointer;
+  padding:5px 9px;border-radius:99px;transition:.18s;line-height:1
+}
+.lang button:hover{color:var(--cream)}
+.lang button[aria-pressed="true"]{background:var(--mint);color:#08201A}
+.nav-dl{
+  display:inline-flex;align-items:center;gap:7px;
+  background:var(--mint);color:#08201A;text-decoration:none;
+  font-size:14px;font-weight:700;padding:9px 16px;border-radius:99px;
+  transition:.18s;white-space:nowrap
+}
+.nav-dl:hover{background:#B6EBD9}
+@media(max-width:760px){.nav-dl{display:none}.lang button{padding:5px 7px;font-size:11.5px}}
+
+/* ---------- hero ---------- */
+.hero{position:relative;overflow:hidden;min-height:calc(100vh - 64px);display:flex;align-items:center;padding:56px 0}
+.hero::before{
+  content:"";position:absolute;inset:0;
+  background:
+    radial-gradient(680px 420px at 78% 8%,rgba(159,225,203,.13),transparent 62%),
+    radial-gradient(520px 380px at 10% 92%,rgba(116,185,162,.08),transparent 65%);
+  pointer-events:none
+}
+.hero-in{position:relative;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center;width:100%;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.eyebrow{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:12.5px;font-weight:600;letter-spacing:.09em;text-transform:uppercase;
+  color:var(--mint);background:rgba(159,225,203,.08);
+  border:1px solid rgba(159,225,203,.22);
+  padding:6px 13px;border-radius:99px;margin:0 0 24px
+}
+.dot{width:5px;height:5px;border-radius:50%;background:var(--mint);display:inline-block}
+h1{
+  font-size:clamp(29px,6.1vw,60px);line-height:1.07;letter-spacing:-.032em;
+  font-weight:800;margin:0 0 20px;overflow-wrap:break-word;hyphens:none
+}
+html[dir="rtl"] h1{letter-spacing:0;line-height:1.25;font-weight:700}
+.lede{font-size:clamp(16px,1.55vw,19px);color:#C3D2CC;margin:0 0 30px;max-width:37ch}
+.cta-row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.btn{
+  display:inline-flex;align-items:center;gap:9px;
+  font-size:16px;font-weight:700;text-decoration:none;
+  padding:15px 26px;border-radius:99px;transition:.2s;border:1px solid transparent
+}
+.btn-primary{background:var(--mint);color:#08201A}
+.btn-primary:hover{background:#B6EBD9;transform:translateY(-1px)}
+.btn-ghost{border-color:var(--line);color:var(--cream)}
+.btn-ghost:hover{border-color:rgba(245,241,232,.32);background:rgba(245,241,232,.04)}
+.btn svg{width:18px;height:18px;flex:none}
+.meta{margin-top:18px;font-size:13.5px;color:var(--muted);display:flex;gap:14px;flex-wrap:wrap}
+.meta span{display:inline-flex;align-items:center;gap:6px}
+
+/* phone mock in hero */
+.hero-art{position:relative;display:flex;justify-content:center}
+.phone{
+  width:min(266px,64vw);border-radius:30px;padding:8px;
+  background:linear-gradient(160deg,#22473B,#0B211B);
+  box-shadow:0 34px 70px -18px rgba(0,0,0,.66),0 0 0 1px rgba(245,241,232,.09);
+  position:relative;z-index:2
+}
+.phone img{border-radius:23px;width:100%}
+.hero-art::after{
+  content:"";position:absolute;width:330px;height:330px;border-radius:50%;
+  background:radial-gradient(circle,rgba(159,225,203,.19),transparent 68%);
+  top:50%;left:50%;transform:translate(-50%,-50%);filter:blur(24px);z-index:1
+}
+
+/* ---------- facts ---------- */
+.facts{border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:rgba(0,0,0,.14)}
+.facts-in{display:grid;grid-template-columns:repeat(3,1fr);max-width:var(--maxw);margin:0 auto}
+.fact{padding:34px 26px;border-inline-end:1px solid var(--line)}
+.fact:last-child{border-inline-end:0}
+.fact b{display:block;font-size:31px;font-weight:800;letter-spacing:-.02em;color:var(--mint);line-height:1.1;margin-bottom:8px}
+.fact p{margin:0;font-size:14.5px;color:#AEBFB8;line-height:1.55}
+
+/* ---------- section ---------- */
+section{padding:78px 0}
+.sec-head{margin-bottom:44px;max-width:62ch}
+h2{font-size:clamp(25px,3.2vw,36px);line-height:1.15;letter-spacing:-.028em;font-weight:800;margin:0 0 12px}
+html[dir="rtl"] h2{letter-spacing:0;line-height:1.35;font-weight:700}
+.sec-head p{margin:0;color:#AEBFB8;font-size:16.5px}
+
+/* ---------- shots ---------- */
+.shots{background:linear-gradient(180deg,transparent,rgba(0,0,0,.18) 40%,transparent)}
+.rail{
+  display:flex;gap:20px;overflow-x:auto;
+  padding-block:8px 26px;
+  padding-inline:max(24px,calc((100vw - 1120px)/2 + 24px));
+  scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;
+  scrollbar-width:thin;scrollbar-color:var(--ink-3) transparent
+}
+.rail::-webkit-scrollbar{height:5px}
+.rail::-webkit-scrollbar-thumb{background:var(--ink-3);border-radius:9px}
+.shot{flex:0 0 auto;scroll-snap-align:center;width:238px}
+.shot .frame{
+  border-radius:24px;padding:7px;background:linear-gradient(160deg,#1E4137,#0B211B);
+  box-shadow:0 18px 36px -16px rgba(0,0,0,.6),0 0 0 1px rgba(245,241,232,.07)
+}
+.shot img{border-radius:18px;width:100%;aspect-ratio:720/1450;object-fit:cover;object-position:top center}
+.shot figcaption{margin-top:12px;font-size:13.5px;color:#AEBFB8;text-align:center;line-height:1.45}
+.shot figcaption b{display:block;color:var(--cream);font-size:14px;font-weight:650;margin-bottom:2px}
+
+/* ---------- features ---------- */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.card{
+  background:rgba(245,241,232,.035);border:1px solid var(--line);
+  border-radius:var(--r);padding:24px 22px;transition:.2s
+}
+.card:hover{background:rgba(245,241,232,.06);border-color:rgba(159,225,203,.26)}
+.card h3{margin:0 0 7px;font-size:16.5px;font-weight:700;letter-spacing:-.01em}
+.card p{margin:0;font-size:14.5px;color:#A9BBB4;line-height:1.58}
+.ico{
+  width:36px;height:36px;border-radius:10px;display:grid;place-items:center;
+  background:rgba(159,225,203,.12);margin-bottom:14px
+}
+.ico svg{width:19px;height:19px;stroke:var(--mint);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+
+/* ---------- honesty ---------- */
+.honest{background:var(--ink-2);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.honest-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}
+.honest-item{display:flex;gap:13px;padding:18px 20px;background:rgba(0,0,0,.22);border-radius:12px;border:1px solid rgba(245,241,232,.08)}
+.honest-item .mark{flex:none;width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:rgba(255,180,120,.14);color:#F3B27A;font-size:13px;font-weight:800;margin-top:2px}
+.honest-item b{display:block;font-size:14.5px;margin-bottom:3px;color:var(--cream)}
+.honest-item span{font-size:14px;color:#A0B2AB;line-height:1.5}
+
+/* ---------- skins ---------- */
+.prices{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:18px;align-items:stretch}
+.price{
+  border:1px solid var(--line);border-radius:var(--r);padding:26px 22px;
+  background:rgba(245,241,232,.03);position:relative
+}
+.price.best{border-color:rgba(159,225,203,.42);background:rgba(159,225,203,.055)}
+.tag{
+  position:absolute;top:-10px;inset-inline-start:20px;
+  background:var(--mint);color:#08201A;font-size:11px;font-weight:800;
+  letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:99px
+}
+.price h3{margin:0 0 4px;font-size:15px;font-weight:650;color:#CBD9D3}
+.price .amt{font-size:33px;font-weight:800;letter-spacing:-.03em;line-height:1.15;margin:6px 0 10px}
+.price .amt small{font-size:14px;font-weight:600;color:var(--muted);letter-spacing:0}
+.price p{margin:0;font-size:13.5px;color:#9FB1AA;line-height:1.5}
+.price-note{margin-top:18px;font-size:14px;color:#9FB1AA;display:flex;gap:9px;align-items:flex-start}
+.price-note svg{width:17px;height:17px;stroke:var(--mint);fill:none;stroke-width:1.8;flex:none;margin-top:2px}
+
+/* ---------- faq ---------- */
+.faq{max-width:820px;margin:0}
+details{border-bottom:1px solid var(--line);padding:19px 0}
+details summary{
+  cursor:pointer;font-weight:650;font-size:16.5px;list-style:none;
+  display:flex;gap:14px;align-items:flex-start;justify-content:space-between
+}
+details summary::-webkit-details-marker{display:none}
+details summary::after{content:"+";color:var(--mint);font-size:21px;line-height:1;font-weight:400;flex:none}
+details[open] summary::after{content:"\2013"}
+details p{margin:12px 0 0;color:#A9BBB4;font-size:15.5px;line-height:1.62}
+
+/* ---------- download ---------- */
+.dl{background:linear-gradient(180deg,var(--ink-3),var(--ink-2));border-top:1px solid var(--line);text-align:center;padding:82px 0 74px}
+.dl h2{max-width:22ch;margin:0 auto 14px}
+.dl .sub{color:#B9C9C3;margin:0 auto 32px;max-width:52ch;font-size:16.5px}
+.dl .btn{font-size:17px;padding:17px 34px}
+.dl-note{margin-top:22px;font-size:13.5px;color:var(--muted);line-height:1.7}
+.hash{
+  display:inline-block;margin-top:16px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  font-size:11.5px;color:#7E928B;background:rgba(0,0,0,.28);
+  padding:7px 12px;border-radius:8px;word-break:break-all;max-width:100%
+}
+
+/* ---------- footer ---------- */
+footer{padding:38px 0;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+.foot-in{display:flex;gap:20px;flex-wrap:wrap;align-items:center;justify-content:space-between;max-width:var(--maxw);margin:0 auto;padding:0 24px}
+.foot-links{display:flex;gap:18px;flex-wrap:wrap}
+.foot-links a{text-decoration:none;color:#9FB1AA}
+.foot-links a:hover{color:var(--mint)}
+
+@media(max-width:900px){
+  .hero{min-height:0;padding:34px 0 46px}
+  .hero-in{grid-template-columns:1fr;gap:44px;text-align:center}
+  .lede{margin-inline:auto}
+  .cta-row,.meta{justify-content:center}
+  .hero-art{order:-1}
+  .phone{width:min(250px,64vw)}
+  .grid,.prices,.honest-grid{grid-template-columns:1fr 1fr}
+  .facts-in{grid-template-columns:1fr}
+  .fact{border-inline-end:0;border-bottom:1px solid var(--line);padding:24px 22px;display:flex;gap:18px;align-items:baseline}
+  .fact:last-child{border-bottom:0}
+  .fact b{font-size:26px;margin:0;flex:none;min-width:92px}
+}
+@media(max-width:620px){
+  section{padding:56px 0}
+  .hero{padding:44px 0 52px}
+  .grid,.prices,.honest-grid{grid-template-columns:1fr}
+  .sec-head{margin-bottom:30px}
+  .shot{width:206px}
+  .wrap{padding:0 20px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="nav">
+  <div class="nav-in">
+    <a class="brand" href="#top">
+      <img src="assets/icon-256.png" alt="">
+      <span>VerseLock</span>
+    </a>
+    <div class="nav-sp"></div>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-lang="en" aria-pressed="true">EN</button>
+      <button data-lang="id" aria-pressed="false">ID</button>
+      <button data-lang="ar" aria-pressed="false">ع</button>
+      <button data-lang="ur" aria-pressed="false">اردو</button>
+      <button data-lang="tr" aria-pressed="false">TR</button>
+      <button data-lang="fr" aria-pressed="false">FR</button>
+    </div>
+    <select class="lang-sel" id="langSel" aria-label="Language">
+      <option value="en">English</option>
+      <option value="id">Indonesia</option>
+      <option value="ar">العربية</option>
+      <option value="ur">اردو</option>
+      <option value="tr">Türkçe</option>
+      <option value="fr">Français</option>
+    </select>
+    <a class="nav-dl" href="#download">
+      <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0l-4.5-4.5M12 16l4.5-4.5M4 21h16"/></svg>
+      <span data-i18n="nav.dl">Download</span>
+    </a>
+  </div>
+</header>
+
+<main id="top">
+
+<div class="hero">
+  <div class="hero-in">
+    <div>
+      <p class="eyebrow"><span class="dot"></span><span data-i18n="hero.eyebrow">Android &middot; 17 MB &middot; Works offline</span></p>
+      <h1 data-i18n="hero.title">The Quran, and nothing else.</h1>
+      <p class="lede" data-i18n="hero.sub">Every surah, every verse, inside an app that never asks for anything. No internet permission. No ads. No account. No tracking.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#download">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0l-4.5-4.5M12 16l4.5-4.5M4 21h16"/></svg>
+          <span data-i18n="hero.cta">Download the APK</span>
+        </a>
+        <a class="btn btn-ghost" href="#inside"><span data-i18n="hero.cta2">See what is inside</span></a>
+      </div>
+      <div class="meta">
+        <span><span class="dot" style="background:var(--mint-dim)"></span><span data-i18n="hero.m1">Android 8.0 and up</span></span>
+        <span><span class="dot" style="background:var(--mint-dim)"></span><span data-i18n="hero.m2">17.2 MB</span></span>
+        <span><span class="dot" style="background:var(--mint-dim)"></span><span data-i18n="hero.m3">Free, no sign-up</span></span>
+      </div>
+    </div>
+    <div class="hero-art">
+      <div class="phone">
+        <img src="assets/shots/verse-paper.webp" width="720" height="1370" alt="Verse of the day screen showing Surah Al-Fatiha 1:6 in Arabic with English translation">
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="facts">
+  <div class="facts-in">
+    <div class="fact">
+      <b>18 MB</b>
+      <p data-i18n="facts.d1">The complete text &mdash; 114 surahs, 6,236 verses &mdash; is stored inside the app, not downloaded later.</p>
+    </div>
+    <div class="fact">
+      <b data-i18n="facts.t2">No internet</b>
+      <p data-i18n="facts.d2">The app does not request the internet permission at all. You can confirm this yourself in Android settings.</p>
+    </div>
+    <div class="fact">
+      <b data-i18n="facts.t3">Free text</b>
+      <p data-i18n="facts.d3">The Quran and its translation are free, permanently. Skins are the only thing we charge for.</p>
+    </div>
+  </div>
+</div>
+
+<section class="shots">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="shots.title">What it actually looks like</h2>
+      <p data-i18n="shots.sub">Seven real screenshots from the app. No mockups, no renders.</p>
+    </div>
+  </div>
+  <div class="rail">
+    <figure class="shot">
+      <div class="frame"><img src="assets/shots/verse-paper.webp" width="720" height="1370" loading="lazy" alt="Verse of the day"></div>
+      <figcaption><b data-i18n="cap.verse">A verse each day</b><span data-i18n="cap.verse2">Opens on a short verse, with translation</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><img src="assets/shots/verse-emerald.webp" width="720" height="1370" loading="lazy" alt="Emerald skin"></div>
+      <figcaption><b data-i18n="cap.dark">Emerald skin</b><span data-i18n="cap.dark2">Same verse, dark reading surface</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><img src="assets/shots/skins.webp" width="720" height="1533" loading="lazy" alt="Skin picker"></div>
+      <figcaption><b data-i18n="cap.skins">Eight skins</b><span data-i18n="cap.skins2">Paper to night ink, all offline</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><img src="assets/shots/reading.webp" width="720" height="1533" loading="lazy" alt="Reading view"></div>
+      <figcaption><b data-i18n="cap.reading">Full mushaf reading</b><span data-i18n="cap.reading2">Verse by verse, translation under each line</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><img src="assets/shots/search-ar.webp" width="720" height="1533" loading="lazy" alt="Arabic search results"></div>
+      <figcaption><b data-i18n="cap.search">Search in Arabic</b><span data-i18n="cap.search2">Typing "mercy" surfaces Arabic verses instantly</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><img src="assets/shots/bookmarks-ar.webp" width="720" height="1533" loading="lazy" alt="Bookmarks"></div>
+      <figcaption><b data-i18n="cap.bm">Verse bookmarks</b><span data-i18n="cap.bm2">Saved on the device, survive restarts</span></figcaption>
+    </figure>
+    <figure class="shot">
+      <div class="frame"><img src="assets/shots/chapters-ar.webp" width="720" height="1533" loading="lazy" alt="Surah index"></div>
+      <figcaption><b data-i18n="cap.ch">114 surahs</b><span data-i18n="cap.ch2">Jump by surah, juz or page</span></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section id="inside">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="inside.title">What is inside</h2>
+      <p data-i18n="inside.sub">Six things that matter, and nothing that does not.</p>
+    </div>
+    <div class="grid">
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M4 5.5A2.5 2.5 0 016.5 3H19v18H6.5A2.5 2.5 0 004 23z"/><path d="M8 7h7M8 11h7"/></svg></div>
+        <h3 data-i18n="f1.t">The complete text</h3>
+        <p data-i18n="f1.d">All 114 surahs and 6,236 verses with basmala handling, stored as a local database. Nothing is fetched from a server.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M16.5 16.5L21 21"/></svg></div>
+        <h3 data-i18n="f2.t">Arabic-aware search</h3>
+        <p data-i18n="f2.d">Orthography is normalised, so alif variants and diacritics do not break a match. Searching الرحمن returns 167 verses instead of none.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6z"/><path d="M15 3v4h4"/><path d="M9 12h7M9 16h5"/></svg></div>
+        <h3 data-i18n="f3.t">Verse-level bookmarks</h3>
+        <p data-i18n="f3.d">Mark a single ayah, not a whole page. Bookmarks are written to local storage and stay after the app is killed.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></svg></div>
+        <h3 data-i18n="f4.t">Qibla direction</h3>
+        <p data-i18n="f4.d">The bearing is computed on the device from your coordinates, with no map tiles and no network request.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 2"/></svg></div>
+        <h3 data-i18n="f5.t">Prayer times, computed offline</h3>
+        <p data-i18n="f5.d">Five daily times calculated locally for your city, with an optional adhan reminder. No server, no account, no location upload.</p>
+      </div>
+      <div class="card">
+        <div class="ico"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg></div>
+        <h3 data-i18n="f6.t">Eight skins, real dark mode</h3>
+        <p data-i18n="f6.d">Paper, night ink, warm sand, emerald and more. Dark mode is a reading surface, not a filter over the light one.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="honest">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="honest.title">What it does not have</h2>
+      <p data-i18n="honest.sub">Every Quran app on the store lists what it does. Here is what this one is missing, so you find out now rather than after installing.</p>
+    </div>
+    <div class="honest-grid">
+      <div class="honest-item"><span class="mark">!</span><div><b data-i18n="h1.t">No recitation audio</b><span data-i18n="h1.d">There is no recorded recitation inside the app. Audio is the next thing we plan to add.</span></div></div>
+      <div class="honest-item"><span class="mark">!</span><div><b data-i18n="h2.t">No word-by-word or tafsir</b><span data-i18n="h2.d">You get the Arabic text and a translation. There is no per-word breakdown and no commentary layer yet.</span></div></div>
+      <div class="honest-item"><span class="mark">!</span><div><b data-i18n="h3.t">Prayer times are calculated</b><span data-i18n="h3.d">They come from an astronomical calculation, not from your local mosque timetable. Always defer to your mosque for the final time.</span></div></div>
+      <div class="honest-item"><span class="mark">!</span><div><b data-i18n="h4.t">Not on the store yet</b><span data-i18n="h4.d">This page is the only official download for now. Install it manually, and allow installation from your browser when Android asks.</span></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="skins">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="skins.title">How we pay for this</h2>
+      <p data-i18n="skins.sub">The text and the translation are free and will stay free. Skins are the product. There is no subscription, and there never will be one.</p>
+    </div>
+    <div class="prices">
+      <div class="price">
+        <h3 data-i18n="skins.p1">One skin</h3>
+        <div class="amt">$1.99</div>
+        <p data-i18n="skins.p1d">Pick a single look you like. Yours permanently.</p>
+      </div>
+      <div class="price best">
+        <span class="tag" data-i18n="skins.tag">Best value</span>
+        <h3 data-i18n="skins.p2">All eight skins</h3>
+        <div class="amt">$4.99 <small data-i18n="skins.once">once</small></div>
+        <p data-i18n="skins.p2d">Every current skin and every skin added later, in one payment.</p>
+      </div>
+      <div class="price">
+        <h3 data-i18n="skins.p3">Supporter</h3>
+        <div class="amt">$9.99</div>
+        <p data-i18n="skins.p3d">Same as the full set, for people who want to fund the audio.</p>
+      </div>
+    </div>
+    <p class="price-note">
+      <svg viewBox="0 0 24 24"><path d="M12 3l7 4v5c0 4.4-3 8.2-7 9-4-.8-7-4.6-7-9V7z"/><path d="M9 12l2 2 4-4"/></svg>
+      <span data-i18n="skins.note">No payment is collected on this page. In-app purchases open when the store listing goes live. Until then, every skin in the app is unlocked for free.</span>
+    </p>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+      <div class="sec-head">
+      <h2 data-i18n="faq.title">Straight answers</h2>
+    </div>
+    <div class="faq">
+      <details open>
+        <summary data-i18n="q1">Does it need internet?</summary>
+        <p data-i18n="a1">No. The app never requests the internet permission, so it cannot download or upload anything even if it wanted to. Airplane mode changes nothing.</p>
+      </details>
+      <details>
+        <summary data-i18n="q2">Where is my data stored?</summary>
+        <p data-i18n="a2">On your phone only. Bookmarks and settings live in local app storage. There is no account, no sync server, and no analytics SDK.</p>
+      </details>
+      <details>
+        <summary data-i18n="q3">Is it really free?</summary>
+        <p data-i18n="a3">The Quran, the translation, search, bookmarks, qibla and prayer times are free without limits. Skins are paid, and they change appearance only.</p>
+      </details>
+      <details>
+        <summary data-i18n="q4">Which translation is included?</summary>
+        <p data-i18n="a4">The app ships with a widely used English translation. Translations are for understanding only; they are not a substitute for the Arabic and carry no religious ruling.</p>
+      </details>
+      <details>
+        <summary data-i18n="q5">Why is it not on Google Play?</summary>
+        <p data-i18n="a5">The listing is in preparation. This page hosts the signed APK directly so nobody has to wait. When the store version exists, this page will point to it.</p>
+      </details>
+      <details>
+        <summary data-i18n="q6">How do I update?</summary>
+        <p data-i18n="a6">Download the newer APK from this page and install it over the old one. Bookmarks and settings are preserved.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<section class="dl" id="download">
+  <div class="wrap">
+    <h2 data-i18n="dl.title">Take it with you</h2>
+    <p class="sub" data-i18n="dl.sub">Download the signed APK, transfer it to your phone, tap to install. Nothing else required.</p>
+    <a class="btn btn-primary" href="https://github.com/17652159787QINDIE/verselock/releases/download/v1.3.0/VerseLock-1.3.0.apk" rel="noopener">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v13m0 0l-4.5-4.5M12 16l4.5-4.5M4 21h16"/></svg>
+      <span data-i18n="dl.btn">VerseLock 1.3.0 &middot; 17.2 MB &middot; APK</span>
+    </a>
+    <p class="dl-note">
+      <span data-i18n="dl.note">Android 8.0 or newer. Android will warn that the file comes from an unknown source &mdash; that is expected for a direct download. If it arrives as .apk.zip, rename it back to .apk.</span>
+      <br>
+      <span class="hash">SHA-256 &nbsp; 95143493b2bd0544f56e9e2deeb439b58caf8996664f00dfc6f853e09c2086de</span>
+    </p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="foot-in">
+    <div>&copy; 2026 VerseLock &middot; <span data-i18n="foot.note">Built for offline reading. Nothing is collected.</span></div>
+    <div class="foot-links">
+      <a href="https://github.com/17652159787QINDIE/verselock" rel="noopener" data-i18n="foot.src">Source and releases</a>
+      <a href="https://github.com/17652159787QINDIE/verselock/issues" rel="noopener" data-i18n="foot.issue">Report an issue</a>
+      <a href="privacy.html" data-i18n="foot.privacy">Privacy</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const I18N = {
+  en:{
+    "nav.dl":"Download",
+    "hero.eyebrow":"Android &middot; 17 MB &middot; Works offline",
+    "hero.title":"The Quran, and nothing else.",
+    "hero.sub":"Every surah, every verse, inside an app that never asks for anything. No internet permission. No ads. No account. No tracking.",
+    "hero.cta":"Download the APK",
+    "hero.cta2":"See what is inside",
+    "hero.m1":"Android 8.0 and up","hero.m2":"17.2 MB","hero.m3":"Free, no sign-up",
+    "facts.d1":"The complete text &mdash; 114 surahs, 6,236 verses &mdash; is stored inside the app, not downloaded later.",
+    "facts.t2":"No internet",
+    "facts.d2":"The app does not request the internet permission at all. You can confirm this yourself in Android settings.",
+    "facts.t3":"Free text",
+    "facts.d3":"The Quran and its translation are free, permanently. Skins are the only thing we charge for.",
+    "shots.title":"What it actually looks like",
+    "shots.sub":"Real screenshots from the app. No mockups, no renders.",
+    "cap.verse":"A verse each day","cap.verse2":"Opens on a short verse, with translation",
+    "cap.dark":"Emerald skin","cap.dark2":"Same verse, dark reading surface",
+    "cap.skins":"Eight skins","cap.skins2":"Paper to night ink, all offline",
+    "cap.reading":"Full mushaf reading","cap.reading2":"Verse by verse, translation under each line",
+    "cap.search":"Search in Arabic","cap.search2":"Typing \u201cmercy\u201d surfaces Arabic verses instantly",
+    "cap.bm":"Verse bookmarks","cap.bm2":"Saved on the device, survive restarts",
+    "cap.ch":"114 surahs","cap.ch2":"Jump by surah, juz or page",
+    "inside.title":"What is inside",
+    "inside.sub":"Six things that matter, and nothing that does not.",
+    "f1.t":"The complete text","f1.d":"All 114 surahs and 6,236 verses with basmala handling, stored as a local database. Nothing is fetched from a server.",
+    "f2.t":"Arabic-aware search","f2.d":"Orthography is normalised, so alif variants and diacritics do not break a match. Searching <bdi>الرحمن</bdi> returns 167 verses instead of none.",
+    "f3.t":"Verse-level bookmarks","f3.d":"Mark a single ayah, not a whole page. Bookmarks are written to local storage and stay after the app is killed.",
+    "f4.t":"Qibla direction","f4.d":"The bearing is computed on the device from your coordinates, with no map tiles and no network request.",
+    "f5.t":"Prayer times, computed offline","f5.d":"Five daily times calculated locally for your city, with an optional adhan reminder. No server, no account, no location upload.",
+    "f6.t":"Eight skins, real dark mode","f6.d":"Paper, night ink, warm sand, emerald and more. Dark mode is a reading surface, not a filter over the light one.",
+    "honest.title":"What it does not have",
+    "honest.sub":"Every Quran app lists what it does. Here is what this one is missing, so you find out now rather than after installing.",
+    "h1.t":"No recitation audio","h1.d":"There is no recorded recitation inside the app. Audio is the next thing we plan to add.",
+    "h2.t":"No word-by-word or tafsir","h2.d":"You get the Arabic text and a translation. There is no per-word breakdown and no commentary layer yet.",
+    "h3.t":"Prayer times are calculated","h3.d":"They come from an astronomical calculation, not from your local mosque timetable. Always defer to your mosque for the final time.",
+    "h4.t":"Not on the store yet","h4.d":"This page is the only official download for now. Install it manually, and allow installation from your browser when Android asks.",
+    "skins.title":"How we pay for this",
+    "skins.sub":"The text and the translation are free and will stay free. Skins are the product. There is no subscription, and there never will be one.",
+    "skins.p1":"One skin","skins.p1d":"Pick a single look you like. Yours permanently.",
+    "skins.tag":"Best value","skins.p2":"All eight skins","skins.once":"once","skins.p2d":"Every current skin and every skin added later, in one payment.",
+    "skins.p3":"Supporter","skins.p3d":"Same as the full set, for people who want to fund the audio.",
+    "skins.note":"No payment is collected on this page. In-app purchases open when the store listing goes live. Until then, every skin in the app is unlocked for free.",
+    "faq.title":"Straight answers",
+    "q1":"Does it need internet?","a1":"No. The app never requests the internet permission, so it cannot download or upload anything even if it wanted to. Airplane mode changes nothing.",
+    "q2":"Where is my data stored?","a2":"On your phone only. Bookmarks and settings live in local app storage. There is no account, no sync server, and no analytics SDK.",
+    "q3":"Is it really free?","a3":"The Quran, the translation, search, bookmarks, qibla and prayer times are free without limits. Skins are paid, and they change appearance only.",
+    "q4":"Which translation is included?","a4":"The app ships with a widely used English translation. Translations are for understanding only; they are not a substitute for the Arabic and carry no religious ruling.",
+    "q5":"Why is it not on Google Play?","a5":"The listing is in preparation. This page hosts the signed APK directly so nobody has to wait. When the store version exists, this page will point to it.",
+    "q6":"How do I update?","a6":"Download the newer APK from this page and install it over the old one. Bookmarks and settings are preserved.",
+    "dl.title":"Take it with you",
+    "dl.sub":"Download the signed APK, transfer it to your phone, tap to install. Nothing else required.",
+    "dl.btn":"VerseLock 1.3.0 &middot; 17.2 MB &middot; APK",
+    "dl.note":"Android 8.0 or newer. Android will warn that the file comes from an unknown source &mdash; that is expected for a direct download. If it arrives as .apk.zip, rename it back to .apk.",
+    "foot.note":"Built for offline reading. Nothing is collected.",
+    "foot.src":"Source and releases","foot.issue":"Report an issue","foot.privacy":"Privacy"
+  },
+  id:{
+    "nav.dl":"Unduh",
+    "hero.eyebrow":"Android &middot; 17 MB &middot; Tanpa internet",
+    "hero.title":"Al-Qur'an, tanpa tambahan apa pun.",
+    "hero.sub":"Semua surah, semua ayat, di dalam aplikasi yang tidak pernah meminta apa pun. Tanpa izin internet. Tanpa iklan. Tanpa akun. Tanpa pelacakan.",
+    "hero.cta":"Unduh APK",
+    "hero.cta2":"Lihat isinya",
+    "hero.m1":"Android 8.0 ke atas","hero.m2":"17,2 MB","hero.m3":"Gratis, tanpa daftar",
+    "facts.d1":"Seluruh teks &mdash; 114 surah, 6.236 ayat &mdash; tersimpan di dalam aplikasi, bukan diunduh belakangan.",
+    "facts.t2":"Tanpa internet",
+    "facts.d2":"Aplikasi sama sekali tidak meminta izin internet. Anda bisa memeriksanya sendiri di pengaturan Android.",
+    "facts.t3":"Teks gratis",
+    "facts.d3":"Al-Qur'an dan terjemahannya gratis selamanya. Hanya tampilan (skin) yang berbayar.",
+    "shots.title":"Tampilan sebenarnya",
+    "shots.sub":"Tangkapan layar asli dari aplikasi. Bukan mockup, bukan render.",
+    "cap.verse":"Satu ayat setiap hari","cap.verse2":"Terbuka pada ayat pendek, dengan terjemahan",
+    "cap.dark":"Tampilan zamrud","cap.dark2":"Ayat yang sama, permukaan gelap",
+    "cap.skins":"Delapan tampilan","cap.skins2":"Dari kertas sampai tinta malam",
+    "cap.reading":"Mushaf lengkap","cap.reading2":"Ayat demi ayat, terjemahan di bawahnya",
+    "cap.search":"Pencarian bahasa Arab","cap.search2":"Mengetik \u201cmercy\u201d langsung menemukan ayat Arab",
+    "cap.bm":"Penanda ayat","cap.bm2":"Tersimpan di perangkat, tetap ada setelah ditutup",
+    "cap.ch":"114 surah","cap.ch2":"Lompat per surah, juz, atau halaman",
+    "inside.title":"Apa yang ada di dalamnya",
+    "inside.sub":"Enam hal yang penting, tanpa yang tidak perlu.",
+    "f1.t":"Teks lengkap","f1.d":"Seluruh 114 surah dan 6.236 ayat dengan penanganan basmalah, tersimpan sebagai basis data lokal. Tidak ada yang diambil dari server.",
+    "f2.t":"Pencarian sadar ejaan Arab","f2.d":"Ejaan dinormalkan, sehingga varian alif dan harakat tidak menggagalkan pencarian. Mencari <bdi>الرحمن</bdi> menghasilkan 167 ayat, bukan nol.",
+    "f3.t":"Penanda per ayat","f3.d":"Tandai satu ayat, bukan satu halaman. Penanda disimpan lokal dan tetap ada setelah aplikasi ditutup paksa.",
+    "f4.t":"Arah kiblat","f4.d":"Arah dihitung di perangkat dari koordinat Anda, tanpa peta dan tanpa permintaan jaringan.",
+    "f5.t":"Waktu salat dihitung luring","f5.d":"Lima waktu harian dihitung lokal untuk kota Anda, dengan pengingat azan opsional. Tanpa server, tanpa akun, tanpa mengunggah lokasi.",
+    "f6.t":"Delapan tampilan, mode gelap asli","f6.d":"Kertas, tinta malam, pasir hangat, zamrud dan lainnya. Mode gelap adalah permukaan baca, bukan filter.",
+    "honest.title":"Apa yang belum ada",
+    "honest.sub":"Setiap aplikasi Al-Qur'an menyebut keunggulannya. Berikut yang belum ada di aplikasi ini, agar Anda tahu sekarang, bukan setelah memasangnya.",
+    "h1.t":"Belum ada audio murottal","h1.d":"Belum ada rekaman bacaan di dalam aplikasi. Audio adalah hal berikutnya yang kami rencanakan.",
+    "h2.t":"Belum ada terjemah kata-per-kata atau tafsir","h2.d":"Anda mendapat teks Arab dan terjemahan. Belum ada rincian per kata dan belum ada lapisan tafsir.",
+    "h3.t":"Waktu salat bersifat perhitungan","h3.d":"Dihitung secara astronomis, bukan dari jadwal masjid setempat. Selalu ikuti masjid Anda untuk waktu akhir.",
+    "h4.t":"Belum ada di toko aplikasi","h4.d":"Halaman ini satu-satunya unduhan resmi untuk sekarang. Pasang manual, dan izinkan pemasangan dari peramban saat Android meminta.",
+    "skins.title":"Bagaimana ini dibiayai",
+    "skins.sub":"Teks dan terjemahan gratis dan akan tetap gratis. Tampilan adalah produknya. Tidak ada langganan, dan tidak akan pernah ada.",
+    "skins.p1":"Satu tampilan","skins.p1d":"Pilih satu tampilan yang Anda suka. Milik Anda selamanya.",
+    "skins.tag":"Paling hemat","skins.p2":"Delapan tampilan","skins.once":"sekali bayar","skins.p2d":"Semua tampilan sekarang dan semua yang ditambahkan kemudian, sekali bayar.",
+    "skins.p3":"Pendukung","skins.p3d":"Sama dengan paket lengkap, untuk yang ingin membiayai audio.",
+    "skins.note":"Tidak ada pembayaran di halaman ini. Pembelian dalam aplikasi dibuka saat halaman toko aktif. Sampai saat itu, semua tampilan terbuka gratis.",
+    "faq.title":"Jawaban langsung",
+    "q1":"Apakah butuh internet?","a1":"Tidak. Aplikasi tidak pernah meminta izin internet, jadi tidak bisa mengunduh atau mengunggah apa pun. Mode pesawat tidak mengubah apa pun.",
+    "q2":"Di mana data saya disimpan?","a2":"Hanya di ponsel Anda. Penanda dan pengaturan ada di penyimpanan lokal. Tidak ada akun, tidak ada server sinkronisasi, tidak ada SDK analitik.",
+    "q3":"Apakah benar-benar gratis?","a3":"Al-Qur'an, terjemahan, pencarian, penanda, kiblat dan waktu salat gratis tanpa batas. Tampilan berbayar, dan hanya mengubah warna.",
+    "q4":"Terjemahan apa yang disertakan?","a4":"Aplikasi menyertakan terjemahan bahasa Inggris yang umum dipakai. Terjemahan hanya untuk pemahaman, bukan pengganti teks Arab dan tidak memuat hukum agama.",
+    "q5":"Mengapa belum ada di Google Play?","a5":"Halaman toko sedang disiapkan. Halaman ini menyediakan APK bertanda tangan langsung agar tidak ada yang menunggu. Saat versi toko ada, halaman ini akan mengarah ke sana.",
+    "q6":"Bagaimana cara memperbarui?","a6":"Unduh APK terbaru dari halaman ini dan pasang di atas versi lama. Penanda dan pengaturan tetap tersimpan.",
+    "dl.title":"Bawa serta",
+    "dl.sub":"Unduh APK bertanda tangan, pindahkan ke ponsel, ketuk untuk memasang. Tidak perlu yang lain.",
+    "dl.btn":"VerseLock 1.3.0 &middot; 17,2 MB &middot; APK",
+    "dl.note":"Android 8.0 atau lebih baru. Android akan memperingatkan file dari sumber tidak dikenal &mdash; itu normal untuk unduhan langsung. Jika tersimpan sebagai .apk.zip, ubah kembali menjadi .apk.",
+    "foot.note":"Dibuat untuk membaca luring. Tidak ada yang dikumpulkan.",
+    "foot.src":"Sumber dan rilis","foot.issue":"Laporkan masalah","foot.privacy":"Privasi"
+  },
+  ar:{
+    "nav.dl":"تحميل",
+    "hero.eyebrow":"أندرويد &middot; ١٧ ميغابايت &middot; دون إنترنت",
+    "hero.title":"القرآن، ولا شيء غيره.",
+    "hero.sub":"كل سورة وكل آية داخل تطبيق لا يطلب منك شيئًا. بلا إذن إنترنت. بلا إعلانات. بلا حساب. بلا تتبّع.",
+    "hero.cta":"حمّل التطبيق",
+    "hero.cta2":"ما بداخل التطبيق",
+    "hero.m1":"أندرويد ٨٫٠ وأحدث","hero.m2":"١٧٫٢ ميغابايت","hero.m3":"مجاني بلا تسجيل",
+    "facts.d1":"النص الكامل &mdash; ١١٤ سورة و٦٢٣٦ آية &mdash; مخزّن داخل التطبيق، ولا يُنزَّل لاحقًا.",
+    "facts.t2":"بلا إنترنت",
+    "facts.d2":"التطبيق لا يطلب إذن الإنترنت إطلاقًا. يمكنك التحقق من ذلك بنفسك في إعدادات أندرويد.",
+    "facts.t3":"النص مجاني",
+    "facts.d3":"القرآن وترجمته مجانيان إلى الأبد. الثيمات وحدها هي ما نتقاضى مقابله.",
+    "shots.title":"هكذا يبدو فعلًا",
+    "shots.sub":"صور حقيقية من التطبيق، لا نماذج مصمّمة.",
+    "cap.verse":"آية كل يوم","cap.verse2":"يفتح على آية قصيرة مع الترجمة",
+    "cap.dark":"ثيم زمردي","cap.dark2":"الآية نفسها على سطح قراءة داكن",
+    "cap.skins":"ثمانية ثيمات","cap.skins2":"من الورقي إلى حبر الليل",
+    "cap.reading":"قراءة المصحف كاملًا","cap.reading2":"آية بآية، والترجمة تحت كل سطر",
+    "cap.search":"بحث بالعربية","cap.search2":"كتابة mercy تُظهر آيات عربية فورًا",
+    "cap.bm":"علامات الآيات","cap.bm2":"محفوظة على الجهاز وتبقى بعد الإغلاق",
+    "cap.ch":"١١٤ سورة","cap.ch2":"انتقال بالسورة أو الجزء أو الصفحة",
+    "inside.title":"ما بداخله",
+    "inside.sub":"ستة أمور مهمة، ولا شيء زائد.",
+    "f1.t":"النص الكامل","f1.d":"السور ١١٤ والآيات ٦٢٣٦ مع معالجة البسملة، مخزّنة في قاعدة بيانات محلية. لا شيء يُجلب من خادم.",
+    "f2.t":"بحث يراعي الإملاء العربي","f2.d":"يُوحَّد الإملاء فلا تُفشل اختلافات الألف والتشكيل البحث. البحث عن الرحمن يعطي ١٦٧ آية بدلًا من لا شيء.",
+    "f3.t":"علامات على مستوى الآية","f3.d":"علّم آية واحدة لا صفحة كاملة. تُحفظ العلامات محليًا وتبقى بعد إغلاق التطبيق.",
+    "f4.t":"اتجاه القبلة","f4.d":"يُحسب الاتجاه على الجهاز من إحداثياتك، بلا خرائط وبلا أي طلب شبكة.",
+    "f5.t":"مواقيت الصلاة محسوبة دون اتصال","f5.d":"خمسة مواقيت تُحسب محليًا لمدينتك، مع تنبيه أذان اختياري. بلا خادم وبلا حساب وبلا رفع للموقع.",
+    "f6.t":"ثمانية ثيمات ووضع داكن حقيقي","f6.d":"ورقي، حبر الليل، رمل دافئ، زمردي وغيرها. الوضع الداكن سطح قراءة لا مجرد فلتر.",
+    "honest.title":"ما ليس فيه",
+    "honest.sub":"كل تطبيق قرآن يعدّد مزاياه. وهذه الأشياء غير موجودة هنا، لتعرفها الآن لا بعد التثبيت.",
+    "h1.t":"لا توجد تلاوة صوتية","h1.d":"لا يوجد تسجيل تلاوة داخل التطبيق. الصوت هو ما نعتزم إضافته بعد ذلك.",
+    "h2.t":"لا ترجمة كلمة بكلمة ولا تفسير","h2.d":"تحصل على النص العربي والترجمة. لا تفصيل لكل كلمة ولا طبقة تفسير بعد.",
+    "h3.t":"المواقيت محسوبة فلكيًا","h3.d":"تُحسب فلكيًا لا من جدول مسجدك المحلي. ارجع دائمًا إلى مسجدك في الوقت النهائي.",
+    "h4.t":"ليس في المتجر بعد","h4.d":"هذه الصفحة هي التحميل الرسمي الوحيد حاليًا. ثبّته يدويًا، واسمح بالتثبيت من المتصفح عندما يطلب أندرويد.",
+    "skins.title":"كيف نغطي التكلفة",
+    "skins.sub":"النص والترجمة مجانيان وسيبقيان مجانيين. الثيمات هي المنتج. لا اشتراك، ولن يكون هناك اشتراك أبدًا.",
+    "skins.p1":"ثيم واحد","skins.p1d":"اختر ثيمًا واحدًا يعجبك، ويبقى لك.",
+    "skins.tag":"الأفضل قيمة","skins.p2":"الثيمات الثمانية","skins.once":"دفعة واحدة","skins.p2d":"كل الثيمات الحالية وكل ما يُضاف لاحقًا بدفعة واحدة.",
+    "skins.p3":"داعم","skins.p3d":"مثل المجموعة الكاملة، لمن يريد تمويل الصوت.",
+    "skins.note":"لا يُحصَّل أي دفع في هذه الصفحة. تُفتح المشتريات داخل التطبيق عند إطلاق صفحة المتجر. حتى ذلك الحين كل الثيمات مفتوحة مجانًا.",
+    "faq.title":"أجوبة صريحة",
+    "q1":"هل يحتاج إنترنت؟","a1":"لا. التطبيق لا يطلب إذن الإنترنت أبدًا، فلا يستطيع التنزيل أو الرفع حتى لو أراد. وضع الطيران لا يغيّر شيئًا.",
+    "q2":"أين تُحفظ بياناتي؟","a2":"على هاتفك فقط. العلامات والإعدادات في التخزين المحلي. لا حساب ولا خادم مزامنة ولا أدوات تحليل.",
+    "q3":"هل هو مجاني فعلًا؟","a3":"القرآن والترجمة والبحث والعلامات والقبلة والمواقيت مجانية بلا حدود. الثيمات مدفوعة، وهي تغيّر المظهر فقط.",
+    "q4":"أي ترجمة مضمّنة؟","a4":"يأتي التطبيق بترجمة إنجليزية شائعة الاستخدام. الترجمة للفهم فقط، وليست بديلًا عن النص العربي ولا تحمل حكمًا شرعيًا.",
+    "q5":"لماذا ليس على Google Play؟","a5":"صفحة المتجر قيد الإعداد. هذه الصفحة تستضيف ملف APK الموقّع مباشرة كي لا ينتظر أحد. وعند توفّر نسخة المتجر ستُحال الصفحة إليها.",
+    "q6":"كيف أُحدّثه؟","a6":"نزّل ملف APK الأحدث من هذه الصفحة وثبّته فوق القديم. تبقى العلامات والإعدادات محفوظة.",
+    "dl.title":"خذه معك",
+    "dl.sub":"نزّل ملف APK الموقّع، وانقله إلى هاتفك، واضغط للتثبيت. لا شيء آخر مطلوب.",
+    "dl.btn":"VerseLock 1.3.0 &middot; ١٧٫٢ ميغابايت &middot; APK",
+    "dl.note":"أندرويد ٨٫٠ أو أحدث. سينبّهك أندرويد أن الملف من مصدر غير معروف &mdash; وهذا متوقع للتحميل المباشر. إن وصل باسم .apk.zip فأعده إلى .apk.",
+    "foot.note":"صُنع للقراءة دون اتصال. لا يُجمع أي شيء.",
+    "foot.src":"المصدر والإصدارات","foot.issue":"أبلغ عن مشكلة","foot.privacy":"الخصوصية"
+  },
+  ur:{
+    "nav.dl":"ڈاؤن لوڈ",
+    "hero.eyebrow":"اینڈرائیڈ &middot; 17 ایم بی &middot; انٹرنیٹ کے بغیر",
+    "hero.title":"قرآن، اور اس کے سوا کچھ نہیں۔",
+    "hero.sub":"ہر سورت، ہر آیت، ایک ایسی ایپ میں جو آپ سے کچھ نہیں مانگتی۔ انٹرنیٹ کی اجازت نہیں۔ اشتہار نہیں۔ اکاؤنٹ نہیں۔ ٹریکنگ نہیں۔",
+    "hero.cta":"APK ڈاؤن لوڈ کریں",
+    "hero.cta2":"اندر کیا ہے",
+    "hero.m1":"اینڈرائیڈ 8.0 اور اس سے اوپر","hero.m2":"17.2 ایم بی","hero.m3":"مفت، بغیر رجسٹریشن",
+    "facts.d1":"مکمل متن &mdash; 114 سورتیں، 6236 آیات &mdash; ایپ کے اندر محفوظ ہے، بعد میں ڈاؤن لوڈ نہیں ہوتا۔",
+    "facts.t2":"انٹرنیٹ نہیں",
+    "facts.d2":"ایپ انٹرنیٹ کی اجازت بالکل نہیں مانگتی۔ آپ خود اینڈرائیڈ سیٹنگز میں تصدیق کر سکتے ہیں۔",
+    "facts.t3":"متن مفت",
+    "facts.d3":"قرآن اور اس کا ترجمہ ہمیشہ کے لیے مفت ہیں۔ صرف تھیمز کی قیمت لی جاتی ہے۔",
+    "shots.title":"اصل شکل",
+    "shots.sub":"ایپ کی حقیقی اسکرین شاٹس، کوئی مصنوعی نمونہ نہیں۔",
+    "cap.verse":"ہر روز ایک آیت","cap.verse2":"مختصر آیت اور ترجمے کے ساتھ کھلتا ہے",
+    "cap.dark":"زمردی تھیم","cap.dark2":"وہی آیت، گہری سطح پر",
+    "cap.skins":"آٹھ تھیمز","cap.skins2":"کاغذی سے رات کی سیاہی تک",
+    "cap.reading":"مکمل مصحف","cap.reading2":"آیت بہ آیت، ہر سطر کے نیچے ترجمہ",
+    "cap.search":"عربی میں تلاش","cap.search2":"mercy لکھیں تو عربی آیات فوراً آ جاتی ہیں",
+    "cap.bm":"آیات کے نشان","cap.bm2":"ڈیوائس پر محفوظ، بند کرنے پر بھی باقی",
+    "cap.ch":"114 سورتیں","cap.ch2":"سورت، پارہ یا صفحے سے جائیں",
+    "inside.title":"اندر کیا ہے",
+    "inside.sub":"چھ اہم چیزیں، اور کوئی فالتو چیز نہیں۔",
+    "f1.t":"مکمل متن","f1.d":"تمام 114 سورتیں اور 6236 آیات، بسم اللہ کے ساتھ، مقامی ڈیٹا بیس میں۔ کچھ بھی سرور سے نہیں آتا۔",
+    "f2.t":"عربی املا کو سمجھنے والی تلاش","f2.d":"املا کو معمول پر لایا جاتا ہے، اس لیے الف کی مختلف صورتیں اور اعراب تلاش کو ناکام نہیں کرتے۔ الرحمن تلاش کرنے پر 167 آیات ملتی ہیں۔",
+    "f3.t":"آیت کی سطح پر نشان","f3.d":"ایک آیت کو نشان زد کریں، پورے صفحے کو نہیں۔ نشان مقامی طور پر محفوظ رہتے ہیں۔",
+    "f4.t":"قبلہ کی سمت","f4.d":"سمت آپ کے مقام سے ڈیوائس پر شمار ہوتی ہے، نہ نقشہ نہ نیٹ ورک۔",
+    "f5.t":"نماز کے اوقات، آف لائن","f5.d":"آپ کے شہر کے لیے پانچ اوقات مقامی طور پر شمار ہوتے ہیں، اذان کی یاددہانی کے ساتھ۔ نہ سرور، نہ اکاؤنٹ، نہ مقام کی ترسیل۔",
+    "f6.t":"آٹھ تھیمز، حقیقی ڈارک موڈ","f6.d":"کاغذی، رات کی سیاہی، گرم ریت، زمردی اور دیگر۔ ڈارک موڈ پڑھنے کی سطح ہے، فلٹر نہیں۔",
+    "honest.title":"جو موجود نہیں",
+    "honest.sub":"ہر قرآن ایپ اپنی خوبیاں گنواتی ہے۔ یہ وہ چیزیں ہیں جو اس میں نہیں، تاکہ آپ انسٹال کرنے کے بعد نہ جانئیں۔",
+    "h1.t":"تلاوت کی آڈیو نہیں","h1.d":"ایپ میں کوئی ریکارڈ شدہ تلاوت نہیں۔ آڈیو ہماری اگلی ترجیح ہے۔",
+    "h2.t":"لفظ بہ لفظ یا تفسیر نہیں","h2.d":"آپ کو عربی متن اور ترجمہ ملتا ہے۔ فی لفظ تفصیل اور تفسیر کی تہہ ابھی نہیں۔",
+    "h3.t":"اوقات حساب سے ہیں","h3.d":"یہ فلکیاتی حساب سے ہیں، آپ کی مسجد کے شیڈول سے نہیں۔ حتمی وقت کے لیے اپنی مسجد کو ترجیح دیں۔",
+    "h4.t":"ابھی اسٹور پر نہیں","h4.d":"فی الحال یہی صفحہ سرکاری ڈاؤن لوڈ ہے۔ خود انسٹال کریں، اور اینڈرائیڈ کے پوچھنے پر براؤزر سے انسٹال کی اجازت دیں۔",
+    "skins.title":"اخراج کیسے پورا ہوتا ہے",
+    "skins.sub":"متن اور ترجمہ مفت ہیں اور مفت رہیں گے۔ تھیمز ہی مصنوع ہیں۔ کوئی سبسکرپشن نہیں، نہ کبھی ہوگی۔",
+    "skins.p1":"ایک تھیم","skins.p1d":"اپنی پسند کا ایک روپ۔ ہمیشہ آپ کا۔",
+    "skins.tag":"بہترین","skins.p2":"آٹھوں تھیمز","skins.once":"ایک بار","skins.p2d":"موجودہ اور آئندہ تمام تھیمز، ایک ادائیگی میں۔",
+    "skins.p3":"معاون","skins.p3d":"مکمل سیٹ جیسا، ان کے لیے جو آڈیو میں تعاون کرنا چاہیں۔",
+    "skins.note":"اس صفحے پر کوئی ادائیگی نہیں لی جاتی۔ اسٹور کے آغاز پر ایپ کے اندر خریداری کھلے گی۔ تب تک تمام تھیمز مفت کھلے ہیں۔",
+    "faq.title":"سیدھے جوابات",
+    "q1":"کیا انٹرنیٹ درکار ہے؟","a1":"نہیں۔ ایپ کبھی انٹرنیٹ کی اجازت نہیں مانگتی، اس لیے کچھ ڈاؤن لوڈ یا اپ لوڈ نہیں کر سکتی۔ ایئرپلین موڈ سے کوئی فرق نہیں پڑتا۔",
+    "q2":"میرا ڈیٹا کہاں محفوظ ہے؟","a2":"صرف آپ کے فون پر۔ نشان اور سیٹنگز مقامی اسٹوریج میں۔ نہ اکاؤنٹ، نہ سنک سرور، نہ تجزیاتی سافٹ ویئر۔",
+    "q3":"کیا واقعی مفت ہے؟","a3":"قرآن، ترجمہ، تلاش، نشان، قبلہ اور اوقات بلا حد مفت ہیں۔ تھیمز کی قیمت ہے، اور وہ صرف رنگ بدلتے ہیں۔",
+    "q4":"کون سا ترجمہ شامل ہے؟","a4":"ایپ کے ساتھ ایک عام مستعمل انگریزی ترجمہ شامل ہے۔ ترجمہ صرف سمجھنے کے لیے ہے، عربی کا متبادل نہیں اور کوئی شرعی حکم نہیں دیتا۔",
+    "q5":"Google Play پر کیوں نہیں؟","a5":"اسٹور لسٹنگ تیاری میں ہے۔ یہ صفحہ دستخط شدہ APK براہ راست دیتا ہے تاکہ کسی کو انتظار نہ کرنا پڑے۔ اسٹور نسخہ آنے پر یہ صفحہ اُدھر لے جائے گا۔",
+    "q6":"اپ ڈیٹ کیسے کروں؟","a6":"اسی صفحے سے نیا APK ڈاؤن لوڈ کریں اور پرانے کے اوپر انسٹال کریں۔ نشان اور سیٹنگز محفوظ رہتے ہیں۔",
+    "dl.title":"ساتھ لے جائیں",
+    "dl.sub":"دستخط شدہ APK ڈاؤن لوڈ کریں، فون میں منتقل کریں، انسٹال کے لیے دبائیں۔ اس کے سوا کچھ نہیں۔",
+    "dl.btn":"VerseLock 1.3.0 &middot; 17.2 ایم بی &middot; APK",
+    "dl.note":"اینڈرائیڈ 8.0 یا نیا۔ اینڈرائیڈ نامعلوم ذریعے کی وارننگ دے گا &mdash; براہ راست ڈاؤن لوڈ میں یہ معمول ہے۔ اگر فائل .apk.zip بن جائے تو اسے .apk کر دیں۔",
+    "foot.note":"آف لائن پڑھنے کے لیے۔ کچھ جمع نہیں کیا جاتا۔",
+    "foot.src":"سورس اور ریلیز","foot.issue":"مسئلہ بتائیں","foot.privacy":"رازداری"
+  },
+  tr:{
+    "nav.dl":"İndir",
+    "hero.eyebrow":"Android &middot; 17 MB &middot; İnternetsiz",
+    "hero.title":"Kur'an, fazlası değil.",
+    "hero.sub":"Her sure, her ayet; sizden hiçbir şey istemeyen bir uygulamada. İnternet izni yok. Reklam yok. Hesap yok. Takip yok.",
+    "hero.cta":"APK indir",
+    "hero.cta2":"İçinde ne var",
+    "hero.m1":"Android 8.0 ve üzeri","hero.m2":"17,2 MB","hero.m3":"Ücretsiz, kayıt yok",
+    "facts.d1":"Metnin tamamı &mdash; 114 sure, 6.236 ayet &mdash; uygulamanın içinde durur, sonradan indirilmez.",
+    "facts.t2":"İnternet yok",
+    "facts.d2":"Uygulama internet iznini hiç istemez. Bunu Android ayarlarından kendiniz doğrulayabilirsiniz.",
+    "facts.t3":"Metin ücretsiz",
+    "facts.d3":"Kur'an ve çevirisi kalıcı olarak ücretsizdir. Ücret aldığımız tek şey temalar.",
+    "shots.title":"Gerçekte nasıl görünüyor",
+    "shots.sub":"Uygulamadan alınmış gerçek ekran görüntüleri. Mockup yok.",
+    "cap.verse":"Her gün bir ayet","cap.verse2":"Kısa bir ayet ve çevirisiyle açılır",
+    "cap.dark":"Zümrüt tema","cap.dark2":"Aynı ayet, koyu okuma yüzeyi",
+    "cap.skins":"Sekiz tema","cap.skins2":"Kağıttan gece mürekkebine",
+    "cap.reading":"Tam mushaf okuma","cap.reading2":"Ayet ayet, her satırın altında çeviri",
+    "cap.search":"Arapça arama","cap.search2":"mercy yazınca Arapça ayetler anında çıkar",
+    "cap.bm":"Ayet yer imleri","cap.bm2":"Cihazda saklanır, kapatınca kaybolmaz",
+    "cap.ch":"114 sure","cap.ch2":"Sure, cüz veya sayfaya atla",
+    "inside.title":"İçinde ne var",
+    "inside.sub":"Önemli altı şey, gereksiz hiçbir şey.",
+    "f1.t":"Metnin tamamı","f1.d":"114 surenin ve 6.236 ayetin tamamı, besmele düzeniyle yerel bir veritabanında. Sunucudan hiçbir şey çekilmez.",
+    "f2.t":"Arapça yazımı tanıyan arama","f2.d":"Yazım normalleştirilir; elif varyantları ve harekeler eşleşmeyi bozmaz. <bdi>الرحمن</bdi> araması sıfır değil 167 ayet verir.",
+    "f3.t":"Ayet düzeyinde yer imi","f3.d":"Sayfayı değil tek ayeti işaretleyin. Yer imleri yerelde tutulur ve uygulama kapatılsa da kalır.",
+    "f4.t":"Kıble yönü","f4.d":"Yön, koordinatlarınızdan cihazda hesaplanır; harita döşemesi ve ağ isteği yok.",
+    "f5.t":"Namaz vakitleri, çevrimdışı","f5.d":"Şehriniz için beş vakit yerelde hesaplanır, isteğe bağlı ezan hatırlatmasıyla. Sunucu yok, hesap yok, konum gönderimi yok.",
+    "f6.t":"Sekiz tema, gerçek karanlık mod","f6.d":"Kağıt, gece mürekkebi, sıcak kum, zümrüt ve daha fazlası. Karanlık mod bir okuma yüzeyidir, filtre değil.",
+    "honest.title":"Neler yok",
+    "honest.sub":"Her Kur'an uygulaması yaptıklarını sayar. Bunlar da bu uygulamada olmayanlar; kurduktan sonra değil, şimdi öğrenin.",
+    "h1.t":"Sesli tilavet yok","h1.d":"Uygulamada kayıtlı tilavet bulunmuyor. Ses, sıradaki ekleme planımız.",
+    "h2.t":"Kelime kelime veya tefsir yok","h2.d":"Arapça metin ve çeviri var. Kelime kelime çözümleme ve tefsir katmanı henüz yok.",
+    "h3.t":"Vakitler hesaplamadır","h3.d":"Yerel caminizin takviminden değil, astronomik hesaptan gelir. Kesin vakit için her zaman caminize uyun.",
+    "h4.t":"Henüz mağazada değil","h4.d":"Şu an tek resmi indirme bu sayfa. Elle kurun; Android sorduğunda tarayıcıdan kuruluma izin verin.",
+    "skins.title":"Bunu nasıl finanse ediyoruz",
+    "skins.sub":"Metin ve çeviri ücretsizdir ve ücretsiz kalacak. Ürün temalardır. Abonelik yok ve hiç olmayacak.",
+    "skins.p1":"Tek tema","skins.p1d":"Beğendiğiniz tek görünüm. Kalıcı olarak sizin.",
+    "skins.tag":"En avantajlı","skins.p2":"Sekiz temanın tümü","skins.once":"tek ödeme","skins.p2d":"Mevcut tüm temalar ve sonradan eklenecekler, tek ödemeyle.",
+    "skins.p3":"Destekçi","skins.p3d":"Tam set ile aynı; sesi finanse etmek isteyenler için.",
+    "skins.note":"Bu sayfada ödeme alınmaz. Uygulama içi satın alma, mağaza sayfası açıldığında başlar. O zamana kadar tüm temalar ücretsiz açıktır.",
+    "faq.title":"Açık cevaplar",
+    "q1":"İnternet gerekiyor mu?","a1":"Hayır. Uygulama internet iznini hiç istemez; istese bile indiremez veya yükleyemez. Uçak modu hiçbir şeyi değiştirmez.",
+    "q2":"Verilerim nerede?","a2":"Yalnızca telefonunuzda. Yer imleri ve ayarlar yerel depolamada. Hesap yok, eşitleme sunucusu yok, analiz SDK'sı yok.",
+    "q3":"Gerçekten ücretsiz mi?","a3":"Kur'an, çeviri, arama, yer imleri, kıble ve vakitler sınırsız ücretsizdir. Temalar ücretlidir ve yalnızca görünümü değiştirir.",
+    "q4":"Hangi çeviri var?","a4":"Yaygın kullanılan bir İngilizce çeviri gelir. Çeviri yalnızca anlamak içindir; Arapçanın yerini tutmaz ve dinî hüküm içermez.",
+    "q5":"Neden Google Play'de yok?","a5":"Mağaza sayfası hazırlanıyor. Bu sayfa imzalı APK'yı doğrudan sunuyor ki kimse beklemesin. Mağaza sürümü çıkınca bu sayfa oraya yönlendirecek.",
+    "q6":"Nasıl güncellerim?","a6":"Bu sayfadan yeni APK'yı indirin ve eskisinin üzerine kurun. Yer imleri ve ayarlar korunur.",
+    "dl.title":"Yanınıza alın",
+    "dl.sub":"İmzalı APK'yı indirin, telefona aktarın, kurmak için dokunun. Başka bir şey gerekmez.",
+    "dl.btn":"VerseLock 1.3.0 &middot; 17,2 MB &middot; APK",
+    "dl.note":"Android 8.0 veya üzeri. Android bilinmeyen kaynak uyarısı verir &mdash; doğrudan indirmede bu normaldir. Dosya .apk.zip olarak gelirse .apk yapın.",
+    "foot.note":"Çevrimdışı okuma için. Hiçbir veri toplanmaz.",
+    "foot.src":"Kaynak ve sürümler","foot.issue":"Sorun bildir","foot.privacy":"Gizlilik"
+  },
+  fr:{
+    "nav.dl":"Télécharger",
+    "hero.eyebrow":"Android &middot; 17 Mo &middot; Hors ligne",
+    "hero.title":"Le Coran, et rien d'autre.",
+    "hero.sub":"Toutes les sourates, tous les versets, dans une application qui ne vous demande jamais rien. Pas d'autorisation internet. Pas de publicité. Pas de compte. Pas de pistage.",
+    "hero.cta":"Télécharger l'APK",
+    "hero.cta2":"Voir le contenu",
+    "hero.m1":"Android 8.0 et plus","hero.m2":"17,2 Mo","hero.m3":"Gratuit, sans inscription",
+    "facts.d1":"Le texte intégral &mdash; 114 sourates, 6 236 versets &mdash; est stocké dans l'application, jamais téléchargé après coup.",
+    "facts.t2":"Pas d'internet",
+    "facts.d2":"L'application ne demande jamais l'autorisation internet. Vous pouvez le vérifier vous-même dans les réglages Android.",
+    "facts.t3":"Texte gratuit",
+    "facts.d3":"Le Coran et sa traduction sont gratuits, définitivement. Seuls les thèmes sont payants.",
+    "shots.title":"À quoi cela ressemble vraiment",
+    "shots.sub":"De vraies captures de l'application, sans maquette.",
+    "cap.verse":"Un verset chaque jour","cap.verse2":"S'ouvre sur un verset court, avec traduction",
+    "cap.dark":"Thème émeraude","cap.dark2":"Le même verset, sur fond sombre",
+    "cap.skins":"Huit thèmes","cap.skins2":"Du papier à l'encre de nuit",
+    "cap.reading":"Lecture du moushaf","cap.reading2":"Verset par verset, traduction sous chaque ligne",
+    "cap.search":"Recherche en arabe","cap.search2":"Taper mercy fait apparaître les versets arabes",
+    "cap.bm":"Signets par verset","cap.bm2":"Enregistrés sur l'appareil, conservés après fermeture",
+    "cap.ch":"114 sourates","cap.ch2":"Aller par sourate, juz ou page",
+    "inside.title":"Ce qu'il contient",
+    "inside.sub":"Six choses utiles, et rien de superflu.",
+    "f1.t":"Le texte intégral","f1.d":"Les 114 sourates et 6 236 versets, basmala gérée, dans une base locale. Rien n'est récupéré sur un serveur.",
+    "f2.t":"Recherche adaptée à l'arabe","f2.d":"L'orthographe est normalisée : variantes du alif et diacritiques ne cassent pas la correspondance. Chercher <bdi>الرحمن</bdi> donne 167 versets.",
+    "f3.t":"Signets au verset","f3.d":"Marquez un verset, pas une page. Les signets restent en mémoire locale après fermeture.",
+    "f4.t":"Direction de la qibla","f4.d":"Le relèvement est calculé sur l'appareil depuis vos coordonnées, sans carte ni requête réseau.",
+    "f5.t":"Horaires de prière hors ligne","f5.d":"Cinq horaires calculés localement pour votre ville, avec rappel de l'adhan. Sans serveur, sans compte, sans envoi de position.",
+    "f6.t":"Huit thèmes, vrai mode sombre","f6.d":"Papier, encre de nuit, sable chaud, émeraude. Le mode sombre est une surface de lecture, pas un filtre.",
+    "honest.title":"Ce qu'il n'a pas",
+    "honest.sub":"Toute application coranique liste ses atouts. Voici ce qui manque ici, pour que vous le sachiez maintenant et non après l'installation.",
+    "h1.t":"Pas de récitation audio","h1.d":"Aucun enregistrement de récitation n'est inclus. L'audio est notre prochaine priorité.",
+    "h2.t":"Pas de mot à mot ni de tafsir","h2.d":"Vous avez le texte arabe et une traduction. Pas encore d'analyse mot à mot ni de commentaire.",
+    "h3.t":"Les horaires sont calculés","h3.d":"Ils viennent d'un calcul astronomique, non du calendrier de votre mosquée. Suivez toujours votre mosquée pour l'heure finale.",
+    "h4.t":"Pas encore sur les stores","h4.d":"Cette page est le seul téléchargement officiel pour l'instant. Installez manuellement et autorisez l'installation depuis le navigateur.",
+    "skins.title":"Comment nous finançons cela",
+    "skins.sub":"Le texte et la traduction sont gratuits et le resteront. Les thèmes sont le produit. Aucun abonnement, et il n'y en aura jamais.",
+    "skins.p1":"Un thème","skins.p1d":"Choisissez une apparence. À vous pour toujours.",
+    "skins.tag":"Meilleur choix","skins.p2":"Les huit thèmes","skins.once":"une fois","skins.p2d":"Tous les thèmes actuels et futurs, en un seul paiement.",
+    "skins.p3":"Soutien","skins.p3d":"Comme le pack complet, pour financer l'audio.",
+    "skins.note":"Aucun paiement n'est encaissé sur cette page. Les achats intégrés ouvriront avec la fiche du store. D'ici là, tous les thèmes sont déverrouillés gratuitement.",
+    "faq.title":"Réponses directes",
+    "q1":"Faut-il internet ?","a1":"Non. L'application ne demande jamais l'autorisation internet : elle ne peut ni télécharger ni envoyer quoi que ce soit. Le mode avion ne change rien.",
+    "q2":"Où sont mes données ?","a2":"Uniquement sur votre téléphone. Signets et réglages restent en stockage local. Aucun compte, aucun serveur de synchronisation, aucun SDK analytique.",
+    "q3":"Est-ce vraiment gratuit ?","a3":"Le Coran, la traduction, la recherche, les signets, la qibla et les horaires sont gratuits sans limite. Les thèmes sont payants et ne changent que l'apparence.",
+    "q4":"Quelle traduction est incluse ?","a4":"Une traduction anglaise couramment utilisée. Elle sert à la compréhension, ne remplace pas l'arabe et ne porte aucun avis religieux.",
+    "q5":"Pourquoi pas sur Google Play ?","a5":"La fiche est en préparation. Cette page héberge l'APK signé pour éviter l'attente. Quand la version store existera, cette page y renverra.",
+    "q6":"Comment mettre à jour ?","a6":"Téléchargez le nouvel APK ici et installez-le par-dessus l'ancien. Signets et réglages sont conservés.",
+    "dl.title":"Emportez-le",
+    "dl.sub":"Téléchargez l'APK signé, transférez-le sur votre téléphone, touchez pour installer. Rien d'autre.",
+    "dl.btn":"VerseLock 1.3.0 &middot; 17,2 Mo &middot; APK",
+    "dl.note":"Android 8.0 ou plus. Android signalera un fichier de source inconnue &mdash; c'est normal pour un téléchargement direct. Si le fichier arrive en .apk.zip, renommez-le en .apk.",
+    "foot.note":"Conçu pour la lecture hors ligne. Rien n'est collecté.",
+    "foot.src":"Source et versions","foot.issue":"Signaler un problème","foot.privacy":"Confidentialité"
+  }
+};
+
+const RTL = ['ar','ur'];
+function setLang(lang){
+  if(!I18N[lang]) lang='en';
+  const d = I18N[lang];
+  document.documentElement.lang = lang;
+  document.documentElement.dir = RTL.includes(lang) ? 'rtl' : 'ltr';
+  document.querySelectorAll('[data-i18n]').forEach(function(el){
+    const k = el.getAttribute('data-i18n');
+    if(d[k] !== undefined) el.innerHTML = d[k];
+  });
+  document.querySelectorAll('.lang button').forEach(function(b){
+    b.setAttribute('aria-pressed', b.dataset.lang === lang ? 'true' : 'false');
+  });
+  var selEl=document.getElementById('langSel');
+  if(selEl) selEl.value = lang;
+  try{ localStorage.setItem('vl-lang', lang); }catch(e){}
+  document.title = lang==='en'
+    ? 'VerseLock — The whole Quran, 18 MB, no internet'
+    : d['hero.title'] + ' — VerseLock';
+}
+(function(){
+  let saved=null;
+  try{ saved = localStorage.getItem('vl-lang'); }catch(e){}
+  let auto = (navigator.language||'en').slice(0,2).toLowerCase();
+  if(auto==='in') auto='id';
+  let urlLang=null;
+  try{ urlLang = new URLSearchParams(location.search).get('lang'); }catch(e){}
+  const lang = (urlLang && I18N[urlLang]) ? urlLang : (saved || (I18N[auto] ? auto : 'en'));
+  setLang(lang);
+})();
+document.querySelectorAll('.lang button').forEach(function(b){
+  b.addEventListener('click', function(){ setLang(b.dataset.lang); });
+});
+(function(){
+  var s=document.getElementById('langSel');
+  if(s) s.addEventListener('change', function(){ setLang(s.value); });
+})();
+</script>
+</body>
+</html>
